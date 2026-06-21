@@ -84,7 +84,7 @@ public abstract class AbstractRssReader<C extends Channel, I extends Item> {
     protected final HashMap<String, Consumer<I>> onItemTags = new HashMap<>();
     private final HashMap<String, BiConsumer<I, String>> itemTags = new HashMap<>();
     private final HashMap<String, Map<String, BiConsumer<I, String>>> itemAttributes = new HashMap<>();
-    private final Set<String> collectChildNodesForTag = Set.of("content", "summary");
+    private final Set<String> collectChildNodesForTag = Set.of("content", "summary", "content:encoded");
     private boolean isInitialized;
 
     /**
@@ -267,7 +267,7 @@ public abstract class AbstractRssReader<C extends Channel, I extends Item> {
         itemTags.putIfAbsent("description", Item::setDescription);
         itemTags.putIfAbsent("summary", Item::setDescription);
         itemTags.putIfAbsent("content", Item::setContent);
-        itemTags.putIfAbsent("content:encoded", (item, value) -> Mapper.mapIfEmpty(value, item::getContent, item::setContent));
+        itemTags.putIfAbsent("content:encoded", (item, value) -> Mapper.mapIfEmpty(value, item::getFullText, item::setFullText));
         itemTags.putIfAbsent("link", Item::setLink);
         itemTags.putIfAbsent("author", Item::setAuthor);
         itemTags.putIfAbsent("/feed/entry/author/name", Item::setAuthor);

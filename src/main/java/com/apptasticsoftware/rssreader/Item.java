@@ -49,6 +49,20 @@ public interface Item extends Comparable<Item> {
     void setContent(String content);
 
     /**
+     * Get the item full text content (content:encoded).
+     *
+     * @return full text
+     */
+    Optional<String> getFullText();
+
+    /**
+     * Set the item full text content (content:encoded).
+     *
+     * @param fullText full text
+     */
+    void setFullText(String fullText);
+
+    /**
      * Get the URL of the item.
      *
      * @return link

@@ -46,6 +46,7 @@ public class ItemImpl implements Item, Comparable<Item> {
     private String title;
     private String description;
     private String content;
+    private String fullText;
     private String link;
     private String author;
     private String category;
@@ -133,6 +134,24 @@ public class ItemImpl implements Item, Comparable<Item> {
      */
     public void setContent(String content) {
         this.content = content;
+    }
+
+    /**
+     * Get the item full text content (content:encoded).
+     *
+     * @return full text
+     */
+    public Optional<String> getFullText() {
+        return Optional.ofNullable(fullText);
+    }
+
+    /**
+     * Set the item full text content (content:encoded).
+     *
+     * @param fullText full text
+     */
+    public void setFullText(String fullText) {
+        this.fullText = fullText;
     }
 
     /**
@@ -424,6 +443,7 @@ public class ItemImpl implements Item, Comparable<Item> {
         return Objects.equals(getTitle(), item.getTitle()) &&
                 Objects.equals(getDescription(), item.getDescription()) &&
                 Objects.equals(getContent(), item.getContent()) &&
+                Objects.equals(getFullText(), item.getFullText()) &&
                 Objects.equals(getLink(), item.getLink()) &&
                 Objects.equals(getAuthor(), item.getAuthor()) &&
                 getCategories().equals(item.getCategories()) &&
@@ -438,7 +458,7 @@ public class ItemImpl implements Item, Comparable<Item> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(getTitle(), getDescription(), getContent(), getLink(), getAuthor(), getCategories(),
+        return Objects.hash(getTitle(), getDescription(), getContent(), getFullText(), getLink(), getAuthor(), getCategories(),
                 getGuid(), getIsPermaLink(), getPubDate(), getUpdated(), getComments(), getEnclosures(), getChannel());
     }
 
